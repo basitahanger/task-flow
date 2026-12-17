@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Add task{% endblock %}
+{% block content %}
+<div class="panel form-panel">
+  <h1>Add task</h1>
+  <form method="post" action="{{ url_for('add_task') }}" novalidate>
+    {{ form.hidden_tag() }}
+    {% for field in [form.title, form.description, form.due_date, form.priority] %}
+      <div class="mb-3">
+        {{ field.label(class="form-label") }}
+        {% if field.name == 'priority' %}{{ field(class="form-select") }}
+        {% elif field.name == 'description' %}{{ field(class="form-control", rows=4) }}
+        {% else %}{{ field(class="form-control") }}{% endif %}
+        {% for error in field.errors %}<p class="error-text">{{ error }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+    {{ form.submit(class="btn btn-main") }}
+    <a class="btn btn-line" href="{{ url_for('index') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
